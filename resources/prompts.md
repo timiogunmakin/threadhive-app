@@ -1,3 +1,8 @@
+## Public IPV4 address: 34.204.52.34
+
+## public ipv4 dns: ec2-34-204-52-34.compute-1.amazonaws.com
+
+
 ## Step 1: Generate the Dockerfiles
 
 
