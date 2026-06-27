@@ -1,6 +1,7 @@
 // scripts/populate_db.js
 
 import mongoose from "mongoose";
+import bcrypt from "bcryptjs";
 import dotenv from "dotenv";
 import User from "../models/User.js";
 import Subreddit from "../models/Subreddit.js";
@@ -40,7 +41,13 @@ async function clearDatabase() {
 // Insert users
 async function insertUsers() {
   try {
-    const createdUsers = await User.insertMany(users);
+    const hashedUsers = await Promise.all(
+      users.map(async (u) => ({
+        ...u,
+        password: await bcrypt.hash(u.password, 10),
+      }))
+    );
+    const createdUsers = await User.insertMany(hashedUsers);
     console.log(`Inserted ${createdUsers.length} users`);
     return createdUsers;
   } catch (error) {
